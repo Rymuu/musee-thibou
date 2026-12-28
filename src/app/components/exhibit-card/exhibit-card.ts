@@ -37,6 +37,10 @@ export class ExhibitCard {
   });
   protected readonly facts = computed(() => factsOf(this.exhibit(), this.hemisphere()));
 
+  protected readonly detailsLabel = computed(() =>
+    this.exhibit().wing === 'art' ? 'Vraie ou fausse ?' : 'Voir le détail',
+  );
+
   /** Les douze mois de présence, ou `null` pour les fossiles et les œuvres. */
   protected readonly calendar = computed(() => {
     const exhibit = this.exhibit();

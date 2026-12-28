@@ -53,10 +53,10 @@
   <button
     type="button"
     class="details"
-    [attr.aria-label]="'Voir le détail : ' + exhibit().name"
+    [attr.aria-label]="detailsLabel() + ' : ' + exhibit().name"
     (click)="opened.emit()"
   >
-    {{ exhibit().wing === 'art' ? 'Vraie ou fausse ?' : 'Voir le détail' }}
+    {{ detailsLabel() }}
   </button>
 }
 

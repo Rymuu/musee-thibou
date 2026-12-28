@@ -1,5 +1,6 @@
 /*
  * Une seule mise en page pour les cinq ailes : chacune ne change que des variables.
+ * --main est assez foncée pour rester lisible sur --soft (contraste de 4,5 au moins).
  * Le décor (des cadres faits avec les images du jeu) reste fixe tout autour ; seul le panneau défile.
  * Le panneau garde au moins 58 % de la largeur : les cadres se placent de chaque côté.
  */
@@ -15,7 +16,7 @@ main {
 
 .fish {
   --decor: url('../../../images/cadres-poissons.webp');
-  --main: #2b7a9e;
+  --main: #276f90;
   --soft: #d9eef3;
   --paper: #fffdf6;
   --radius: 2rem;
@@ -23,7 +24,7 @@ main {
 
 .bug {
   --decor: url('../../../images/cadres-insectes.webp');
-  --main: #6f8a2c;
+  --main: #5c7325;
   --soft: #eef3cd;
   --paper: #fffdf2;
   --radius: 1.4rem;
@@ -31,7 +32,7 @@ main {
 
 .sea {
   --decor: url('../../../images/cadres-creatures.webp');
-  --main: #0f8790;
+  --main: #0d747c;
   --soft: #d2f1ee;
   --paper: #fbfffb;
   --radius: 50%;
@@ -39,7 +40,7 @@ main {
 
 .fossil {
   --decor: url('../../../images/decor-fossiles.webp');
-  --main: #8a5a2e;
+  --main: #88592d;
   --soft: #f0e2c4;
   --paper: #fff9ea;
   --radius: 1.4rem;

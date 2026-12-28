@@ -5,7 +5,7 @@
   role="combobox"
   aria-haspopup="listbox"
   [attr.aria-expanded]="open()"
-  [attr.aria-controls]="id"
+  [attr.aria-controls]="open() ? id : null"
   [attr.aria-labelledby]="id + '-label ' + id + '-value'"
   [attr.aria-activedescendant]="open() ? id + '-' + active() : null"
   (click)="toggle()"
