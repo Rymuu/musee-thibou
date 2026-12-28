@@ -1,0 +1,44 @@
+label {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0 1.1rem;
+  border: 3px solid var(--main);
+  border-radius: 999px;
+  background: #fff;
+}
+
+label:focus-within {
+  box-shadow: 0 0 0 4px var(--or-clair);
+}
+
+svg {
+  flex: none;
+  width: 1.5rem;
+  fill: none;
+  stroke: var(--main);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.65rem 0;
+  border: 0;
+  background: none;
+  color: var(--encre);
+  font: inherit;
+}
+
+/* Le contour est dessiné autour de tout le champ, loupe comprise. */
+input:focus-visible {
+  outline: 0;
+  box-shadow: none;
+}
+
+input::placeholder {
+  color: var(--encre);
+  font-weight: 500;
+  opacity: 0.85;
+}

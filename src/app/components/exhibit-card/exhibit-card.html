@@ -1,0 +1,80 @@
+<div class="top">
+  <span class="tile"><img [src]="picture()" alt="" loading="lazy" /></span>
+  <div>
+    <h2>{{ exhibit().name }}</h2>
+    <p class="price">
+      @if (exhibit().sellPrice; as price) {
+        <img src="images/icones/clochettes.webp" alt="" />
+        <strong>{{ price | number }}</strong> clochettes
+      } @else {
+        Prix inconnu
+      }
+    </p>
+  </div>
+</div>
+
+<dl>
+  @for (fact of facts(); track fact.label) {
+    <div>
+      <dt>
+        @if (fact.icon) {
+          <img [src]="'images/icones/' + fact.icon" alt="" />
+        }
+        {{ fact.label }}
+      </dt>
+      <dd [class.unknown]="!fact.value">
+        @if (fact.stars; as stars) {
+          <span class="stars" aria-hidden="true">
+            @for (star of [1, 2, 3, 4, 5]; track star) {
+              <img src="images/icones/etoile.svg" alt="" [class.off]="star > stars" />
+            }
+          </span>
+        }
+        {{ fact.value ?? 'Non précisé' }}
+      </dd>
+    </div>
+  }
+</dl>
+
+@if (calendar(); as months) {
+  <ol aria-label="Mois de présence">
+    @for (month of months; track month.name) {
+      <li [class.present]="month.present" [class.now]="month.now" [title]="month.name">
+        <span aria-hidden="true">{{ month.name.charAt(0) }}</span>
+        @if (month.present) {
+          <span class="sr-only">{{ month.name }}</span>
+        }
+      </li>
+    }
+  </ol>
+}
+
+@if (!alone()) {
+  <button
+    type="button"
+    class="details"
+    [attr.aria-label]="'Voir le détail : ' + exhibit().name"
+    (click)="opened.emit()"
+  >
+    {{ exhibit().wing === 'art' ? 'Vraie ou fausse ?' : 'Voir le détail' }}
+  </button>
+}
+
+<button
+  type="button"
+  class="unfold"
+  [attr.aria-expanded]="unfolded()"
+  [attr.aria-label]="'Déplier : ' + exhibit().name"
+  (click)="unfolded.set(!unfolded())"
+></button>
+
+<button
+  type="button"
+  class="own"
+  [attr.aria-pressed]="owned()"
+  [attr.aria-label]="'Je l’ai : ' + exhibit().name"
+  (click)="toggled.emit()"
+>
+  <span class="check"></span>
+  <span class="text">Je l’ai</span>
+</button>

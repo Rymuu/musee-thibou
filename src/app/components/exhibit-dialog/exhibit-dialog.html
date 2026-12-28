@@ -1,0 +1,72 @@
+<dialog
+  #dialog
+  [attr.aria-label]="exhibit().name"
+  (close)="closed.emit()"
+  (click)="closeFromBackdrop($event)"
+>
+  <div class="content">
+    <div class="bar">
+      <p>
+        @if (exhibit(); as piece) {
+          @if ('number' in piece && piece.number) {
+            N° {{ piece.number }}
+          }
+          @if (piece.wing === 'art' && piece.buyPrice) {
+            Chez Rounard : {{ piece.buyPrice | number }} clochettes
+          }
+        }
+      </p>
+      <button #close type="button" class="close" aria-label="Fermer" (click)="dialog.close()">
+        ✕
+      </button>
+    </div>
+
+    <app-exhibit-card
+      large
+      alone
+      [exhibit]="exhibit()"
+      [hemisphere]="collection.hemisphere()"
+      [owned]="collection.owned().has(exhibit().id)"
+      (toggled)="collection.toggle(exhibit().id)"
+    />
+
+    @if (note(); as text) {
+      <section class="note">
+        <h3>{{ noteTitle() }}</h3>
+        <p>{{ text }}</p>
+      </section>
+    }
+
+    @if (exhibit(); as piece) {
+      @if (piece.wing === 'art') {
+        <section>
+          <h3>Vraie ou fausse ?</h3>
+          <app-forgery [artwork]="piece" />
+        </section>
+      }
+    }
+
+    @if (related().pieces.length) {
+      <section>
+        <h3>{{ related().title }}</h3>
+        <ul>
+          @for (piece of related().pieces; track piece.id) {
+            <li>
+              <button
+                type="button"
+                [class.owned]="collection.owned().has(piece.id)"
+                (click)="picked.emit(piece)"
+              >
+                <img [src]="piece.imageUrl" alt="" />
+                {{ piece.name }}
+                @if (collection.owned().has(piece.id)) {
+                  <span class="sr-only">(je l’ai)</span>
+                }
+              </button>
+            </li>
+          }
+        </ul>
+      </section>
+    }
+  </div>
+</dialog>

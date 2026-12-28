@@ -1,0 +1,98 @@
+<main [class]="wing().id">
+  <nav aria-label="Les ailes du musée">
+    <a class="tab guide" routerLink="/musee">Guide</a>
+    @for (tab of store.wings(); track tab.id) {
+      <a
+        class="tab"
+        [routerLink]="['/musee', tab.slug]"
+        routerLinkActive="current"
+        ariaCurrentWhenActive="page"
+      >
+        @if (tab.icon) {
+          <img [src]="tab.icon" alt="" />
+        }
+        <span>{{ tab.label }}</span>
+      </a>
+    }
+  </nav>
+
+  <section #panel tabindex="0" [attr.aria-label]="wing().label">
+    <header>
+      <h1>{{ wing().label }}</h1>
+      <p>{{ wing().motto }}</p>
+    </header>
+
+    @if (store.loading()) {
+      <p class="note" role="status">Thibou prépare la salle…</p>
+    } @else if (store.errorMessage()) {
+      <div class="note">
+        <p role="alert">{{ store.errorMessage() }}</p>
+        <button type="button" class="pill" (click)="store.load()">Réessayer</button>
+      </div>
+    } @else {
+      <div class="toolbar">
+        <div class="progress">
+          <span
+            ><strong>{{ wing().owned }}</strong> / {{ wing().count }} trouvés</span
+          >
+          <progress [value]="wing().owned" [max]="wing().count" aria-label="Avancement"></progress>
+        </div>
+
+        <div class="switch" role="group" aria-label="Pièces à afficher">
+          @for (option of showOptions; track option.value) {
+            <button
+              type="button"
+              [attr.aria-pressed]="show() === option.value"
+              (click)="show.set(option.value)"
+            >
+              {{ option.label }}
+            </button>
+          }
+        </div>
+
+        <app-search-bar [control]="form.controls.query" [placeholder]="placeholder()" />
+        <app-exhibit-filters [form]="form" [wing]="wing().id" [pieces]="pieces()" />
+      </div>
+
+      <div #found class="found">
+        <p role="status">{{ visiblePieces().length }} sur {{ wing().count }}</p>
+        @if (isFiltered()) {
+          <button type="button" class="clear" (click)="clear()">Tout effacer</button>
+        }
+        @if (elsewhere().length) {
+          <p>
+            Aussi trouvé dans :
+            @for (other of elsewhere(); track other.slug) {
+              <a [routerLink]="['/musee', other.slug]">{{ other.label }} ({{ other.found }})</a>
+            }
+          </p>
+        }
+        <div class="switch view" role="group" aria-label="Affichage">
+          @for (option of viewOptions; track option.value) {
+            <button
+              type="button"
+              [attr.aria-pressed]="view() === option.value"
+              (click)="chooseView(option.value, found)"
+            >
+              {{ option.label }}
+            </button>
+          }
+        </div>
+      </div>
+
+      @if (visiblePieces().length) {
+        <app-results [exhibits]="visiblePieces()" [view]="view()" (opened)="selected.set($event)" />
+      } @else {
+        <p class="note">{{ emptyMessage() }}</p>
+      }
+    }
+  </section>
+
+  @if (selected(); as piece) {
+    <app-exhibit-dialog
+      [exhibit]="piece"
+      (closed)="selected.set(null)"
+      (picked)="selected.set($event)"
+    />
+  }
+</main>

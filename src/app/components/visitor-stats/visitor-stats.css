@@ -1,0 +1,70 @@
+section {
+  padding: 1rem 1.3rem;
+  border-radius: 1.8rem;
+  background: var(--creme);
+  box-shadow: 0 10px 26px #0006;
+  color: var(--encre);
+}
+
+h2 {
+  margin: 0;
+  color: var(--noeud);
+  font-size: 1.15rem;
+  font-weight: 900;
+}
+
+p {
+  margin: 0.1rem 0 0.4rem;
+}
+
+strong {
+  color: var(--noeud);
+  font-size: 1.5rem;
+  font-weight: 900;
+}
+
+ul {
+  display: flex;
+  justify-content: space-between;
+  margin: 0.7rem -0.4rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  display: grid;
+  justify-items: center;
+  padding: 0.2rem 0.4rem;
+  border-radius: 0.8rem;
+  color: inherit;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+a:is(:hover, :focus-visible) {
+  background: var(--or-clair);
+}
+
+img {
+  width: 2.4rem;
+  height: 2.4rem;
+  object-fit: contain;
+}
+
+.now {
+  margin: 0.6rem 0 0;
+  font-size: 0.95rem;
+}
+
+/* Petit écran : juste le total, pour laisser voir Thibou. */
+@media (max-width: 70rem) {
+  section {
+    padding: 0.6rem 1.1rem 0.8rem;
+  }
+
+  h2,
+  ul,
+  .now {
+    display: none;
+  }
+}

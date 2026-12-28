@@ -1,0 +1,89 @@
+:host {
+  position: relative;
+  display: grid;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.label {
+  font-size: 0.9rem;
+}
+
+button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: 100%;
+  min-width: 0;
+  padding: 0.6rem 1rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--soft);
+  color: var(--encre);
+  font-size: 0.95rem;
+}
+
+.value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* La petite flèche des bulles de Thibou. */
+.arrow {
+  flex: none;
+  width: 0.8rem;
+  height: 0.5rem;
+  background: var(--main);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transition: rotate 150ms;
+}
+
+[aria-expanded='true'] .arrow {
+  rotate: 180deg;
+}
+
+ul {
+  position: absolute;
+  top: calc(100% + 0.4rem);
+  z-index: 5;
+  box-sizing: border-box;
+  width: 100%;
+  max-height: 17rem;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0.35rem;
+  border: 3px solid var(--main);
+  border-radius: 1.5rem;
+  background: var(--paper);
+  box-shadow: 0 10px 24px #0004;
+  list-style: none;
+  animation: unfold 140ms ease-out;
+}
+
+li {
+  padding: 0.4rem 0.7rem;
+  border-radius: 1rem;
+  font-size: 0.95rem;
+  line-height: 1.25;
+  cursor: pointer;
+}
+
+[aria-selected='true'] {
+  background: var(--soft);
+  color: var(--main);
+  font-weight: 900;
+}
+
+li.active {
+  background: var(--main);
+  color: #fff;
+}
+
+@keyframes unfold {
+  from {
+    opacity: 0;
+    transform: translateY(-0.4rem);
+  }
+}

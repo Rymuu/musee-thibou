@@ -1,0 +1,25 @@
+@if (store.exhibits().length; as total) {
+  <section aria-labelledby="stats-title">
+    <h2 id="stats-title">Ma collection</h2>
+    <p>
+      <strong>{{ store.ownedCount() }}</strong> / {{ total }} pièces trouvées
+    </p>
+    <progress [value]="store.ownedCount()" [max]="total" aria-label="Avancement"></progress>
+
+    <ul>
+      @for (wing of store.wings(); track wing.id) {
+        <li>
+          <a [routerLink]="['/musee', wing.slug]" [title]="wing.label">
+            <img [src]="wing.icon" alt="" />
+            <span class="sr-only">{{ wing.label }} :</span>
+            {{ wing.owned }}/{{ wing.count }}
+          </a>
+        </li>
+      }
+    </ul>
+
+    @if (catchableCount(); as count) {
+      <p class="now">En {{ monthName }}, {{ count }} bestioles vous attendent encore.</p>
+    }
+  </section>
+}

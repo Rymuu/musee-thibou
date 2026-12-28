@@ -1,0 +1,154 @@
+:host,
+svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.room {
+  filter: blur(1.5px) brightness(0.8);
+  transform: scale(1.04);
+  transform-origin: center;
+}
+
+/* Lumière chaude du hall sur Thibou, et son ombre dans la pièce. */
+.lighting {
+  transform: translate(400px, 100px) scale(1.08);
+  filter: sepia(0.18) saturate(1.15) brightness(0.95) drop-shadow(0 10px 26px #000a);
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .lighting {
+    transform: translate(577px, 230px) scale(0.72);
+  }
+}
+
+.darkness {
+  opacity: 0.45;
+  transition: opacity 900ms;
+}
+
+.lit .darkness {
+  opacity: 0;
+}
+
+/* Thibou. Le corps se tasse depuis les pattes, la tête pivote sur le cou. */
+.bird {
+  transform-origin: 320px 740px;
+  animation: breathe 3.6s ease-in-out infinite;
+}
+
+.head {
+  transform-origin: 320px 400px;
+}
+
+.eyelids {
+  opacity: 0;
+  animation: blink 4.5s infinite;
+}
+
+.lash {
+  fill: none;
+  stroke: #4a3527;
+  stroke-width: 8;
+  stroke-linecap: round;
+}
+
+/* Bec presque fermé au repos : juste un petit sourire. */
+.lower-beak {
+  transform: scaleY(0.4);
+  transform-origin: 300px 268px;
+}
+
+.talking .bird {
+  animation: bounce 520ms ease-in-out infinite;
+}
+
+.talking .head {
+  animation: nod 1.8s ease-in-out infinite;
+}
+
+.talking .lower-beak {
+  animation: chatter 210ms ease-in-out infinite alternate;
+}
+
+.asleep .head {
+  animation: snooze 3.6s ease-in-out infinite;
+}
+
+.asleep .eyelids {
+  opacity: 1;
+  animation: none;
+}
+
+.startled .bird {
+  animation: jump 480ms ease-out;
+}
+
+.startled .eyelids {
+  animation: none;
+}
+
+.startled .lower-beak {
+  transform: none;
+}
+
+@keyframes breathe {
+  50% {
+    transform: scale(1.008, 0.99);
+  }
+}
+
+@keyframes bounce {
+  50% {
+    transform: scale(1.018, 0.978);
+  }
+}
+
+@keyframes nod {
+  25% {
+    transform: rotate(-3deg);
+  }
+  75% {
+    transform: rotate(3.5deg);
+  }
+}
+
+@keyframes snooze {
+  0%,
+  100% {
+    transform: rotate(-4deg) translateY(4px);
+  }
+  50% {
+    transform: rotate(-6deg) translateY(12px);
+  }
+}
+
+@keyframes jump {
+  30% {
+    transform: translateY(-46px) scale(0.96, 1.07);
+  }
+  65% {
+    transform: scale(1.04, 0.95);
+  }
+}
+
+@keyframes blink {
+  0%,
+  94% {
+    opacity: 0;
+  }
+  95%,
+  98% {
+    opacity: 1;
+  }
+}
+
+@keyframes chatter {
+  from {
+    transform: scaleY(0.35);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}

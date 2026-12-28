@@ -1,0 +1,107 @@
+/* Liste sur petit écran : une ligne par pièce, pour en voir plusieurs d'un coup. */
+@media (max-width: 40rem) {
+  :host(:not(.large)) {
+    display: grid;
+    grid-template-columns: 3.6rem minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.5rem 0.7rem 0.5rem 0.5rem;
+    border-radius: 1.3rem;
+  }
+
+  :host(:not(.large)) > * {
+    grid-column: 1 / -1;
+  }
+
+  :host(:not(.large)) .top {
+    display: contents;
+  }
+
+  :host(:not(.large)) .tile {
+    width: 3.6rem;
+    height: 3.6rem;
+    border-radius: min(var(--radius), 1.1rem);
+  }
+
+  :host(:not(.large)) .tile img {
+    width: 3.1rem;
+    height: 3.1rem;
+  }
+
+  :host(:not(.large)) h2 {
+    font-size: 1.05rem;
+  }
+
+  :host(:not(.large)) .price {
+    margin: 0;
+    font-size: 0.85rem;
+  }
+
+  :host(:not(.large)) .price img {
+    width: 1.3rem;
+    height: 1.3rem;
+    vertical-align: -0.3rem;
+  }
+
+  :host(:not(.large):not(.unfolded)) :is(dl, ol, .details) {
+    display: none;
+  }
+
+  /* Toute la ligne déplie la fiche. */
+  :host(:not(.large)) .unfold {
+    display: block;
+    position: absolute;
+    inset: 0;
+    border: 0;
+    border-radius: 1.2rem;
+    background: none;
+  }
+
+  .unfold::after {
+    content: '';
+    position: absolute;
+    top: 2.1rem;
+    right: 3.9rem;
+    width: 0.8rem;
+    height: 0.5rem;
+    background: var(--main);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transition: rotate 150ms;
+  }
+
+  :host(.unfolded) .unfold::after {
+    rotate: 180deg;
+  }
+
+  :host(:not(.large)) .details {
+    position: relative;
+    z-index: 1;
+    justify-self: start;
+  }
+
+  :host(:not(.large)) .details::after {
+    content: none;
+  }
+
+  /* « Je l'ai » se réduit à sa case à cocher, au bout de la ligne. */
+  :host(:not(.large)) .own {
+    grid-column: 3;
+    grid-row: 1;
+    margin: 0;
+    padding: 0.6rem;
+    background: none;
+  }
+
+  :host(:not(.large)) .own .text {
+    display: none;
+  }
+
+  :host(.owned:not(.large)) .check {
+    border-color: var(--main);
+    background: var(--main);
+  }
+
+  :host(.owned:not(.large)) .check::after {
+    border-color: #fff;
+  }
+}

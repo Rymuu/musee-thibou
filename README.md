@@ -1,59 +1,86 @@
-# MuseeThibou
+# Le musée de Thibou
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.2.
+Une application Angular 22 pour explorer les 316 pièces du musée d'_Animal Crossing: New Horizons_ : poissons, insectes, créatures marines, fossiles et œuvres d'art. On cherche, on filtre, et on coche ce qu'on a déjà trouvé.
 
-## Development server
+Projet scolaire (exercice 5, moteur de recherche), sans but commercial.
 
-To start a local development server, run:
+## Lancer le projet
 
-```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Il faut Node 26 et npm.
 
 ```bash
-ng generate component component-name
+npm install
+npm start
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Puis ouvrir http://localhost:4200.
 
-```bash
-ng generate --help
+| Commande        | Effet                          |
+| --------------- | ------------------------------ |
+| `npm start`     | Lance le site en développement |
+| `npm run build` | Construit le site dans `dist/` |
+| `npm test`      | Lance les tests                |
+
+## Configuration et clé d'API
+
+**Aucune clé n'est nécessaire** : les données viennent de l'API Cargo de Nookipedia, qui est publique.
+
+Les réglages sont dans `src/environments/environment.ts`. `npm install` crée ce fichier à partir de `environment.example.ts`, sans écraser celui qui existe. Git l'ignore : une clé écrite dedans ne part dans aucun commit.
+
+| Réglage  | Rôle                                                                 |
+| -------- | -------------------------------------------------------------------- |
+| `apiUrl` | Adresse de l'API                                                     |
+| `apiKey` | Clé, envoyée dans l'en-tête `X-API-KEY`. Vide = pas d'en-tête envoyé |
+
+Il faut laisser `apiKey` vide avec l'API actuelle : elle refuse les requêtes du navigateur qui portent cet en-tête. Le réglage est prêt pour une API ou un proxy qui demande une clé.
+
+Une clé placée dans une application Angular reste lisible dans le navigateur. Pour la cacher vraiment, il faudrait passer par un serveur (proxy).
+
+## Fonctionnalités
+
+- Recherche par nom, dans une aile ou dans tout le musée
+- Filtres par lieu, taille d'ombre, mois et hémisphère ; tri par nom, prix, rareté ou numéro
+- Résultats en liste ou en slider (flèches à l'écran, clavier ou glissement)
+- Fenêtre de détail : grande image, informations, petit texte et pièces voisines
+- Comparaison entre la vraie œuvre et la copie de Rounard
+- Collection « Je l'ai » et avancement, gardés d'une visite à l'autre (`localStorage`)
+- Messages d'erreur lisibles, avec un bouton pour réessayer
+- Affichage adapté au téléphone
+
+## Équivalences avec le sujet
+
+Le sujet décrit un moteur de recherche de photos sur Flickr. Voici ce que chaque élément devient ici.
+
+| Sujet (Flickr)             | Musée de Thibou                                                             |
+| -------------------------- | --------------------------------------------------------------------------- |
+| Galerie                    | Aile du musée                                                               |
+| Taille de l'image          | Taille de l'ombre                                                           |
+| Dates d'upload min / max   | Mois de présence, de… jusqu'à…, selon l'hémisphère                          |
+| Tags                       | Lieu de capture                                                             |
+| Tri par date ou pertinence | Tri par nom, prix, rareté ou numéro                                         |
+| Autres photos de l'auteur  | Pièces du même lieu, de la même ombre, du même squelette ou du même artiste |
+| Commentaires               | « Quand on l'attrape » ou « Le mot de Thibou »                              |
+| Position géographique      | Lieu de capture                                                             |
+| Filtre NSFW                | **Aucun équivalent** : le jeu est tout public, il n'y a rien à filtrer      |
+
+## Organisation du code
+
+```text
+src/app/
+  models/       types, traductions, filtres : du TypeScript sans Angular
+  services/     appels à l'API, pièces chargées, collection du visiteur
+  components/   recherche, filtres, résultats, slider, fiche, détail…
+  pages/        accueil, guide du musée, page d'une aile
 ```
 
-## Building
+- Tous les appels HTTP sont dans `nookipedia.service.ts`. Les cinq ailes sont demandées en parallèle, une seule fois : la recherche et les filtres travaillent ensuite sur ces données, sans nouvelle requête.
+- `nookipedia.mapper.ts` traduit les réponses de l'API (tout en texte) en modèles typés.
 
-To build the project run:
+## Sources
 
-```bash
-ng build
-```
+- Données et images des pièces : [Nookipedia](https://nookipedia.com)
+- Noms français : [ACNHAPI](https://github.com/alexislours/ACNHAPI) (licence MIT)
+- Police : [Nunito](https://fontsource.org/fonts/nunito)
+- Petits textes du détail : écrits pour ce projet
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+_Animal Crossing_, ses personnages et ses images appartiennent à Nintendo. Ce site n'est ni affilié à Nintendo ni approuvé par Nintendo.

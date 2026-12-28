@@ -1,0 +1,39 @@
+<span class="label" [id]="id + '-label'">{{ label() }}</span>
+
+<button
+  type="button"
+  role="combobox"
+  aria-haspopup="listbox"
+  [attr.aria-expanded]="open()"
+  [attr.aria-controls]="id"
+  [attr.aria-labelledby]="id + '-label ' + id + '-value'"
+  [attr.aria-activedescendant]="open() ? id + '-' + active() : null"
+  (click)="toggle()"
+  (keydown)="pressKey($event)"
+>
+  <span class="value" [id]="id + '-value'">{{ choices()[current()].label }}</span>
+  <span class="arrow"></span>
+</button>
+
+@if (open()) {
+  <!-- mousedown bloqué : le bouton garde le focus, donc la liste ne se ferme pas avant le clic. -->
+  <ul
+    role="listbox"
+    [id]="id"
+    [attr.aria-labelledby]="id + '-label'"
+    (mousedown)="$event.preventDefault()"
+  >
+    @for (choice of choices(); track choice.value; let index = $index) {
+      <li
+        role="option"
+        [id]="id + '-' + index"
+        [class.active]="index === active()"
+        [attr.aria-selected]="index === current()"
+        (mouseenter)="active.set(index)"
+        (click)="choose(index)"
+      >
+        {{ choice.label }}
+      </li>
+    }
+  </ul>
+}

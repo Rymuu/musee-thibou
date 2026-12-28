@@ -1,0 +1,27 @@
+@if (artwork().hasFake) {
+  <div class="versions">
+    <figure class="real">
+      <div class="frame"><img [src]="artwork().renderUrl" alt="" /></div>
+      <figcaption>
+        <strong>La vraie</strong>
+        {{ clue()?.real }}
+      </figcaption>
+    </figure>
+    <figure class="fake">
+      <div class="frame"><img [src]="artwork().fakeRenderUrl" alt="" /></div>
+      <figcaption>
+        <strong>Celle de Rounard</strong>
+        <!-- Une œuvre absente de nos traductions garde l'explication anglaise de l'API. -->
+        {{ clue()?.fake ?? artwork().authenticity }}
+      </figcaption>
+    </figure>
+  </div>
+} @else {
+  <figure class="real">
+    <div class="frame"><img [src]="artwork().renderUrl" alt="" /></div>
+    <figcaption>
+      <strong>Toujours authentique</strong>
+      Rounard n’en vend aucune copie : achetez les yeux fermés.
+    </figcaption>
+  </figure>
+}

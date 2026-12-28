@@ -1,0 +1,48 @@
+<main>
+  <img class="host" src="images/thibou.webp" alt="Thibou vous présente le guide" />
+
+  <section>
+    <header>
+      <h1>Guide du musée</h1>
+      <a routerLink="/">Retour à l’entrée</a>
+    </header>
+
+    @if (store.loading()) {
+      <p role="status">Thibou allume les lumières…</p>
+    } @else if (store.errorMessage()) {
+      <p role="alert">{{ store.errorMessage() }}</p>
+      <button type="button" class="pill" (click)="store.load()">Réessayer</button>
+    } @else {
+      <div class="total">
+        <p>
+          <strong>{{ store.ownedCount() }}</strong> / {{ store.exhibits().length }} pièces trouvées
+        </p>
+        <progress
+          [value]="store.ownedCount()"
+          [max]="store.exhibits().length"
+          aria-label="Avancement du musée"
+        ></progress>
+      </div>
+
+      <ul>
+        @for (wing of store.wings(); track wing.id) {
+          <li>
+            <a [class]="wing.id" [routerLink]="wing.slug">
+              <span class="emblem"><img [src]="wing.icon" alt="" /></span>
+              <span class="name">
+                <strong>{{ wing.label }}</strong>
+                {{ wing.motto }}
+              </span>
+              <span class="count">
+                <span
+                  ><b>{{ wing.owned }}</b> / {{ wing.count }}</span
+                >
+                <progress [value]="wing.owned" [max]="wing.count" aria-hidden="true"></progress>
+              </span>
+            </a>
+          </li>
+        }
+      </ul>
+    }
+  </section>
+</main>

@@ -1,0 +1,272 @@
+/*
+ * Une seule mise en page pour les cinq ailes : chacune ne change que des variables.
+ * Le décor (des cadres faits avec les images du jeu) reste fixe tout autour ; seul le panneau défile.
+ * Le panneau garde au moins 58 % de la largeur : les cadres se placent de chaque côté.
+ */
+main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100dvh;
+  min-height: 30rem;
+  padding: 1.2rem 1rem clamp(1.2rem, 9vh, 5.5rem);
+  background: var(--decor) center / cover;
+}
+
+.fish {
+  --decor: url('/images/cadres-poissons.webp');
+  --main: #2b7a9e;
+  --soft: #d9eef3;
+  --paper: #fffdf6;
+  --radius: 2rem;
+}
+
+.bug {
+  --decor: url('/images/cadres-insectes.webp');
+  --main: #6f8a2c;
+  --soft: #eef3cd;
+  --paper: #fffdf2;
+  --radius: 1.4rem;
+}
+
+.sea {
+  --decor: url('/images/cadres-creatures.webp');
+  --main: #0f8790;
+  --soft: #d2f1ee;
+  --paper: #fbfffb;
+  --radius: 50%;
+}
+
+.fossil {
+  --decor: url('/images/decor-fossiles.webp');
+  --main: #8a5a2e;
+  --soft: #f0e2c4;
+  --paper: #fff9ea;
+  --radius: 1.4rem;
+}
+
+.art {
+  --decor: url('/images/decor-art.webp');
+  --main: #8c2a26;
+  --soft: #f4e1cf;
+  --paper: #fff8ec;
+  --radius: 0.5rem;
+}
+
+/* Les onglets, accrochés au panneau comme dans l'encyclopédie du jeu. */
+nav {
+  display: flex;
+  gap: 0.35rem;
+  width: min(100%, max(64rem, 58vw));
+  padding: 0 2rem;
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+  padding: 0.35rem 1rem 0.45rem 0.7rem;
+  border-radius: 1.1rem 1.1rem 0 0;
+  background: var(--main);
+  color: #fff;
+  font-size: 0.95rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.tab img {
+  width: 2rem;
+  height: 2rem;
+  object-fit: contain;
+}
+
+.tab:hover {
+  filter: brightness(1.12);
+}
+
+.current {
+  margin-top: 0;
+  padding-block: 0.6rem 0.7rem;
+  background: var(--paper);
+  color: var(--encre);
+}
+
+.guide {
+  margin-right: auto;
+  padding-left: 1rem;
+}
+
+section {
+  position: relative;
+  flex: 1;
+  width: min(100%, max(64rem, 58vw));
+  min-height: 0;
+  overflow-y: auto;
+  padding: 1.6rem 2rem 2.4rem;
+  border-radius: 2.2rem;
+  background: var(--paper);
+  box-shadow: 0 12px 34px #2a1a1066;
+  color: var(--encre);
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 1.4rem;
+  margin-bottom: 1.6rem;
+  padding-bottom: 1.1rem;
+  border-bottom: 3px dotted var(--main);
+}
+
+h1 {
+  margin: 0;
+  color: var(--main);
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.1;
+  -webkit-text-stroke: 0;
+  filter: none;
+}
+
+header p {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.note {
+  margin: 4rem auto;
+  text-align: center;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem 1.2rem;
+  margin-bottom: 1.4rem;
+}
+
+.progress {
+  flex: 1 1 12rem;
+  font-size: 0.95rem;
+}
+
+.progress strong {
+  color: var(--main);
+  font-size: 1.4rem;
+  font-weight: 900;
+}
+
+app-search-bar,
+app-exhibit-filters {
+  flex-basis: 100%;
+}
+
+.found {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.2rem;
+  margin: 0 0 1rem;
+}
+
+.view {
+  margin-left: auto;
+}
+
+.found p {
+  margin: 0;
+}
+
+.found a,
+.clear {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--main);
+  font-weight: 900;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.found a + a {
+  margin-left: 0.8rem;
+}
+
+@media (max-width: 60rem) {
+  main {
+    padding-inline: 0.8rem;
+  }
+
+  nav {
+    padding: 0 1.2rem;
+  }
+
+  .tab {
+    padding-inline: 0.6rem;
+  }
+
+  /* Il ne reste que les icônes ; le nom est toujours lu par les lecteurs d'écran. */
+  .tab img + span {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+
+  section {
+    padding: 1.2rem 1rem 2rem;
+    border-radius: 1.8rem;
+  }
+}
+
+/* Téléphone : les six onglets tiennent sur la largeur. */
+@media (max-width: 30rem) {
+  nav {
+    gap: 0.2rem;
+    padding: 0 0.9rem;
+  }
+
+  .tab {
+    flex: 1;
+    justify-content: center;
+    padding-inline: 0.3rem;
+    font-size: 0.85rem;
+  }
+
+  .tab img {
+    width: 1.8rem;
+    height: 1.8rem;
+  }
+}
+
+/* Petit écran : un en-tête plus court laisse la place à la liste. */
+@media (max-width: 40rem) {
+  header {
+    margin-bottom: 0.8rem;
+    padding-bottom: 0.6rem;
+  }
+
+  header p {
+    display: none;
+  }
+
+  h1 {
+    font-size: 1.7rem;
+  }
+
+  .toolbar {
+    gap: 0.6rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .found {
+    margin-bottom: 0.7rem;
+  }
+
+  .note {
+    margin-block: 2rem;
+  }
+}

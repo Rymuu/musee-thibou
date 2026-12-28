@@ -1,0 +1,17 @@
+@if (view() === 'slider') {
+  <app-exhibit-slider [exhibits]="exhibits()" (opened)="opened.emit($event)" />
+} @else {
+  <ul>
+    @for (exhibit of exhibits(); track exhibit.id) {
+      <li>
+        <app-exhibit-card
+          [exhibit]="exhibit"
+          [hemisphere]="collection.hemisphere()"
+          [owned]="collection.owned().has(exhibit.id)"
+          (toggled)="collection.toggle(exhibit.id)"
+          (opened)="opened.emit(exhibit)"
+        />
+      </li>
+    }
+  </ul>
+}

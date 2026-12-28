@@ -1,0 +1,39 @@
+<button
+  type="button"
+  class="previous"
+  aria-label="Pièce précédente"
+  [disabled]="index() === 0"
+  (click)="go(index() - 1)"
+></button>
+
+<div class="window">
+  <ul #track (pointerdown)="byHand = true" (wheel)="byHand = true" (scroll)="followScroll()">
+    @for (exhibit of exhibits(); track exhibit.id; let position = $index) {
+      <!-- Les voisines sont inertes : ni clavier ni bouton. Cliquer dessus les amène au centre. -->
+      <li [class.current]="position === index()" (click)="position !== index() && go(position)">
+        <app-exhibit-card
+          large
+          [exhibit]="exhibit"
+          [hemisphere]="collection.hemisphere()"
+          [owned]="collection.owned().has(exhibit.id)"
+          [inert]="position !== index()"
+          (toggled)="collection.toggle(exhibit.id)"
+          (opened)="opened.emit(exhibit)"
+        />
+      </li>
+    }
+  </ul>
+</div>
+
+<button
+  type="button"
+  class="next"
+  aria-label="Pièce suivante"
+  [disabled]="index() === exhibits().length - 1"
+  (click)="go(index() + 1)"
+></button>
+
+<p>
+  {{ index() + 1 }} / {{ exhibits().length }}
+  <span class="sr-only" aria-live="polite">{{ exhibits()[index()].name }}</span>
+</p>

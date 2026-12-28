@@ -1,0 +1,201 @@
+/* Toujours dans le hall, flou et tamisé, avec le guide que Thibou nous tend. */
+main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  min-height: 100dvh;
+  padding: 2rem;
+}
+
+main::before {
+  content: '';
+  position: fixed;
+  inset: -2rem;
+  z-index: -1;
+  background: url('/images/musee-hall.webp') center / cover;
+  filter: blur(9px) brightness(0.75) sepia(0.25);
+}
+
+.host {
+  width: min(34vw, 27rem);
+  filter: sepia(0.18) drop-shadow(0 14px 22px #0008);
+}
+
+section {
+  width: min(40rem, 100%);
+  padding: 2rem 1.6rem 1.4rem;
+  border-radius: 2.6rem;
+  background: var(--creme);
+  box-shadow: 0 18px 44px #0007;
+  color: var(--encre);
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+  margin: 0 1rem 1rem;
+}
+
+h1 {
+  margin: 0;
+  color: var(--encre);
+  font-size: 2.1rem;
+  -webkit-text-stroke: 0;
+  filter: none;
+}
+
+header a {
+  color: var(--noeud);
+}
+
+section > p {
+  margin: 2rem 1rem;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+li + li {
+  border-top: 3px dotted #dccfae;
+}
+
+li a {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  margin: 0.25rem 0;
+  padding: 0.6rem 1rem;
+  border-radius: 1.6rem;
+  color: inherit;
+  text-decoration: none;
+  transition:
+    background 160ms,
+    color 160ms;
+}
+
+/* Chaque ligne prend la couleur de sa salle. */
+li a:is(:hover, :focus-visible) {
+  background: var(--room);
+  color: #fff;
+}
+
+.fish {
+  --room: #2438a8;
+}
+
+.bug {
+  --room: #5d7a35;
+}
+
+.sea {
+  --room: #127a8a;
+}
+
+.fossil {
+  --room: #17464a;
+}
+
+.art {
+  --room: #7a2424;
+}
+
+/* Les emblèmes dorés sur bois, comme au-dessus des portes du hall. */
+.emblem {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 4.2rem;
+  height: 4.4rem;
+  border-radius: 1rem 1rem 50% 50%;
+  background: linear-gradient(#5c3b28, #38231a);
+  box-shadow:
+    inset 0 2px 1px #ffffff40,
+    0 3px 6px #0005;
+}
+
+.emblem img {
+  width: 3.6rem;
+  height: 3.6rem;
+  object-fit: contain;
+  scale: 1.25;
+  filter: grayscale(1) sepia(1) saturate(4.5) hue-rotate(-12deg) brightness(1.05)
+    drop-shadow(0 2px 1px #0009);
+}
+
+.name {
+  flex: 1;
+  font-size: 0.98rem;
+  line-height: 1.3;
+}
+
+strong {
+  display: block;
+  font-size: 1.35rem;
+  font-weight: 900;
+}
+
+/* L'avancement dans cette aile, à la couleur de la salle (inversée quand la ligne est colorée). */
+.count {
+  --main: var(--room);
+
+  flex: 0 0 5.5rem;
+  display: grid;
+  gap: 0.3rem;
+  text-align: right;
+}
+
+.count b {
+  font-size: 1.4rem;
+  font-weight: 900;
+}
+
+.count progress {
+  height: 0.55rem;
+}
+
+a:is(:hover, :focus-visible) .count {
+  --main: #fff;
+  --soft: #ffffff4d;
+}
+
+.total {
+  margin: 0 1rem 0.8rem;
+}
+
+.total p {
+  margin: 0 0 0.3rem;
+}
+
+.total strong {
+  display: inline;
+  color: var(--noeud);
+}
+
+@media (max-width: 60rem) {
+  main {
+    flex-direction: column;
+    gap: 0;
+    padding: 1rem;
+  }
+
+  .host {
+    width: 13rem;
+    margin-bottom: -4.5rem;
+  }
+
+  section {
+    position: relative;
+    padding-inline: 0.8rem;
+  }
+
+  li a {
+    padding-inline: 0.5rem;
+  }
+}

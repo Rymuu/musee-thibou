@@ -6,6 +6,9 @@
 /out-tsc
 /bazel-out
 
+# Configuration locale : elle peut contenir une clé
+/src/environments/environment.ts
+
 # Node
 /node_modules
 npm-debug.log

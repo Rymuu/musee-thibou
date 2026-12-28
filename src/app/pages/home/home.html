@@ -1,0 +1,54 @@
+<main>
+  <app-hall-scene
+    [mood]="mood()"
+    [talking]="talking() && mood() !== 'asleep'"
+    [lit]="mood() !== 'asleep'"
+  />
+
+  <div class="desk">
+    <h1>Le musée de Thibou</h1>
+    <app-museum-search />
+    @if (returning) {
+      <app-visitor-stats />
+    }
+  </div>
+
+  <nav class="tools" aria-label="Options">
+    <button
+      type="button"
+      class="tool"
+      [attr.aria-pressed]="!voice.muted()"
+      (click)="voice.toggleMuted()"
+    >
+      Voix : {{ voice.muted() ? 'non' : 'oui' }}
+    </button>
+    <a class="tool" routerLink="/musee">Guide du musée</a>
+  </nav>
+
+  <div class="front">
+    @if (ourTurn()) {
+      <ul class="answers" aria-label="Vos réponses">
+        @for (wing of wings; track wing.id) {
+          <li>
+            <a [routerLink]="['/musee', wing.slug]">{{ wing.label }}</a>
+          </li>
+        }
+        <li><a routerLink="/musee">Je me promène…</a></li>
+        @if (!confessed()) {
+          <li>
+            <button type="button" (click)="askAboutSleep()">
+              {{ daytime ? 'Vous dormiez ?' : 'Vous ne dormez pas ?' }}
+            </button>
+          </li>
+        }
+      </ul>
+    }
+    <app-dialogue-box
+      speaker="Thibou"
+      [lines]="lines()"
+      [(index)]="lineIndex"
+      (talking)="talking.set($event)"
+      (finished)="ourTurn.set(true)"
+    />
+  </div>
+</main>

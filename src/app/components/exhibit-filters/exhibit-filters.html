@@ -1,0 +1,49 @@
+<details [open]="roomy()">
+  <summary>Filtrer et trier</summary>
+
+  <form [formGroup]="form()">
+    @if (locations().length > 1) {
+      <app-choice-list label="Lieu" formControlName="location" [choices]="locations()" />
+    }
+    @if (shadows().length > 1) {
+      <app-choice-list
+        label="Taille de l’ombre"
+        formControlName="shadowSize"
+        [choices]="shadows()"
+      />
+    }
+    @if (isSeasonal()) {
+      <app-choice-list label="Présent de" formControlName="monthFrom" [choices]="months" />
+      <app-choice-list label="Jusqu’à" formControlName="monthTo" [choices]="months" />
+    }
+    <app-choice-list label="Trier par" formControlName="sort" [choices]="sorts()" />
+  </form>
+
+  @if (isSeasonal()) {
+    <div class="island">
+      <div class="question">
+        <img src="images/icones/flocon.webp" alt="" />
+        <div>
+          <strong id="hemisphere">Mon île est dans l’hémisphère</strong>
+          <small>Il y neige en décembre ? Choisissez Nord. En juillet ? Choisissez Sud.</small>
+        </div>
+      </div>
+      <div class="switch" role="group" aria-labelledby="hemisphere">
+        <button
+          type="button"
+          [attr.aria-pressed]="collection.hemisphere() === 'north'"
+          (click)="collection.setHemisphere('north')"
+        >
+          Nord
+        </button>
+        <button
+          type="button"
+          [attr.aria-pressed]="collection.hemisphere() === 'south'"
+          (click)="collection.setHemisphere('south')"
+        >
+          Sud
+        </button>
+      </div>
+    </div>
+  }
+</details>

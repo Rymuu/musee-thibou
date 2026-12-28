@@ -1,0 +1,44 @@
+<form role="search" (submit)="openBestWing($event)">
+  <app-search-bar [control]="control" placeholder="Chercher dans tout le musée" />
+</form>
+
+@if (query()) {
+  <div class="results">
+    @if (store.errorMessage()) {
+      <p role="alert">{{ store.errorMessage() }}</p>
+      <button type="button" class="pill" (click)="store.load()">Réessayer</button>
+    } @else if (store.loading()) {
+      <p role="status">Thibou consulte ses registres…</p>
+    } @else if (suggestions().length) {
+      <ul>
+        @for (suggestion of suggestions(); track suggestion.exhibit.id) {
+          <li>
+            <a
+              [routerLink]="['/musee', suggestion.wing.slug]"
+              [queryParams]="{ q: suggestion.exhibit.name }"
+            >
+              <img [src]="suggestion.exhibit.imageUrl" alt="" />
+              <span>
+                <strong>{{ suggestion.exhibit.name }}</strong>
+                {{ suggestion.wing.label }}
+                @if (collection.owned().has(suggestion.exhibit.id)) {
+                  · je l’ai
+                }
+              </span>
+            </a>
+          </li>
+        }
+      </ul>
+      <p class="all">
+        Tout voir :
+        @for (wing of wings(); track wing.slug) {
+          <a [routerLink]="['/musee', wing.slug]" [queryParams]="{ q: query() }"
+            >{{ wing.label }} ({{ wing.found }})</a
+          >
+        }
+      </p>
+    } @else {
+      <p role="status">Hou… Le musée n’a rien de tel.</p>
+    }
+  </div>
+}

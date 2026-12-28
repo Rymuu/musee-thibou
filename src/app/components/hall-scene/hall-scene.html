@@ -1,0 +1,67 @@
+<svg
+  viewBox="0 0 1600 900"
+  preserveAspectRatio="xMidYMid slice"
+  role="img"
+  aria-label="Thibou, un hibou à nœud papillon vert, dans le hall du musée"
+  [class]="mood()"
+  [class.talking]="talking()"
+  [class.lit]="lit()"
+>
+  <defs>
+    <linearGradient id="eyelid" x2="0" y2="1">
+      <stop offset="0" stop-color="#efe8c9" />
+      <stop offset="1" stop-color="#fdfaea" />
+    </linearGradient>
+    <radialGradient id="vignette" cy="42%" r="75%">
+      <stop offset=".5" stop-color="#1c0e0a" stop-opacity="0" />
+      <stop offset="1" stop-color="#1c0e0a" stop-opacity=".7" />
+    </radialGradient>
+    <linearGradient id="chin">
+      <stop offset="0" stop-color="#fdfae3" />
+      <stop offset=".55" stop-color="#dcdbc8" />
+      <stop offset="1" stop-color="#f4f2de" />
+    </linearGradient>
+    <filter id="soften"><feGaussianBlur stdDeviation="9" /></filter>
+    <clipPath id="head"><path d="M0-40H850V430H0z" /></clipPath>
+    <clipPath id="body"><path d="M0 385H105Q310 412 590 378L850 420V900H0z" /></clipPath>
+    <clipPath id="lower-beak">
+      <path d="M216 263Q300 292 388 269Q386 318 345 339Q300 353 262 344Q222 322 216 263Z" />
+    </clipPath>
+  </defs>
+
+  <!-- Le vrai hall du jeu, un peu flou comme derrière un objectif photo. -->
+  <image class="room" href="images/musee-hall.webp" width="1600" height="900" />
+
+  <!-- Thibou : la même image trois fois (tête, bec, corps), pour bouger chaque morceau. -->
+  <g class="lighting">
+    <g class="bird">
+      <g class="head">
+        <image href="images/thibou.webp" width="850" height="900" clip-path="url(#head)" />
+        <g class="eyelids">
+          <path
+            fill="url(#eyelid)"
+            d="M200 117Q150 120 132 185Q126 215 130 234Q152 240 160 286Q205 288 226 252Q244 226 248 201L232 186Q212 155 205 130Z"
+          />
+          <path
+            fill="url(#eyelid)"
+            d="M371 202Q386 200 401 182Q440 135 482 121Q534 128 538 205Q538 230 524 247Q478 254 468 298Q424 300 398 272Q374 245 371 202Z"
+          />
+          <path class="lash" d="M142 212Q188 250 232 214" />
+          <path class="lash" d="M396 216Q458 262 526 212" />
+        </g>
+        <path
+          fill="url(#chin)"
+          filter="url(#soften)"
+          d="M214 262Q300 290 390 268Q390 320 350 344Q300 358 258 349Q218 326 214 262Z"
+        />
+        <g class="lower-beak">
+          <image href="images/thibou.webp" width="850" height="900" clip-path="url(#lower-beak)" />
+        </g>
+      </g>
+      <image href="images/thibou.webp" width="850" height="900" clip-path="url(#body)" />
+    </g>
+  </g>
+
+  <rect width="1600" height="900" fill="url(#vignette)" />
+  <rect class="darkness" width="1600" height="900" fill="#1a0f1f" />
+</svg>

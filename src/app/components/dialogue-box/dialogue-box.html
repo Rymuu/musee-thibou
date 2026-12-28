@@ -1,0 +1,14 @@
+<!-- Les lecteurs d'écran reçoivent la réplique d'un bloc, pas lettre par lettre. -->
+<p class="sr-only" aria-live="polite">{{ speaker() }} : {{ line().text }}</p>
+
+<button type="button" class="bubble" aria-label="Suite du dialogue" (click)="next()">
+  <span class="speaker">{{ speaker() }}</span>
+  <span class="text" [class.shout]="line().shout">{{ visibleText() }}</span>
+  @if (isComplete() && !isLast()) {
+    <span class="arrow"></span>
+  }
+</button>
+
+@if (!isLast() || !isComplete()) {
+  <button type="button" class="skip" (click)="skip()">Passer</button>
+}

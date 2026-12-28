@@ -1,1 +1,166 @@
-/* You can add global styles to this file, and also import other style files */
+@import '@fontsource-variable/nunito';
+
+/* Couleurs du site, relevées sur les images du musée, du bureau et du café. */
+:root {
+  --bois-nuit: #26171c;
+  --bois-fonce: #2f1e16;
+  --bois: #63402c;
+  --etiquette: #7e5537;
+  --or: #e2b04a;
+  --or-clair: #ffdf66;
+  --creme: #fff8e6;
+  --parchemin: #eadcc0;
+  --encre: #5c4a3a;
+  --noeud: #0b6b48;
+  --papier-peint: #6f7550;
+  --eclat: #fee554;
+  --brique: #902c29;
+
+  font-family: 'Nunito Variable', system-ui, sans-serif;
+  font-weight: 700;
+  color: var(--creme);
+  background: var(--bois-nuit);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+/* Gros lettrage crème cerné de brun, comme les titres d'Animal Crossing. */
+h1 {
+  color: var(--creme);
+  font-weight: 900;
+  letter-spacing: 0.01em;
+  -webkit-text-stroke: 0.22em #5b3a26;
+  paint-order: stroke fill;
+  filter: drop-shadow(0 0.08em 0 #3a2217);
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+/* Contour visible sur fond sombre comme sur fond crème. */
+:focus-visible {
+  outline: 3px solid var(--noeud);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 7px var(--or-clair);
+}
+
+/* Bouton rond et moelleux, commun à toutes les pages. */
+.pill {
+  display: inline-block;
+  padding: 0.7rem 1.6rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--or-clair);
+  box-shadow: 0 4px 12px #0005;
+  color: var(--bois-fonce);
+  font-weight: 800;
+  text-decoration: none;
+  transition: transform 150ms;
+}
+
+.pill:hover {
+  transform: scale(1.05);
+}
+
+/* Choix entre quelques options. Les couleurs viennent de l'aile (voir wing.css). */
+.switch {
+  display: flex;
+  padding: 0.25rem;
+  border-radius: 999px;
+  background: var(--soft);
+}
+
+.switch button {
+  padding: 0.35rem 1rem;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--encre);
+  font-size: 0.95rem;
+}
+
+.switch [aria-pressed='true'] {
+  background: var(--main);
+  color: #fff;
+}
+
+/* Barre d'avancement : aux couleurs de l'aile, ou en vert Thibou ailleurs. */
+progress {
+  display: block;
+  width: 100%;
+  height: 0.8rem;
+  overflow: hidden;
+  border: 0;
+  border-radius: 999px;
+  background: var(--soft, var(--parchemin));
+  appearance: none;
+}
+
+progress::-webkit-progress-bar {
+  background: var(--soft, var(--parchemin));
+}
+
+progress::-webkit-progress-value {
+  border-radius: 999px;
+  background: var(--main, var(--noeud));
+  transition: width 300ms;
+}
+
+progress::-moz-progress-bar {
+  background: var(--main, var(--noeud));
+}
+
+/*
+ * Barres de défilement : sans flèches, et arrêtées avant les coins arrondis
+ * (celles du navigateur dépassaient du panneau).
+ */
+::-webkit-scrollbar {
+  width: 0.9rem;
+}
+
+::-webkit-scrollbar-track {
+  margin-block: 1.8rem;
+}
+
+::-webkit-scrollbar-thumb {
+  min-height: 4rem;
+  border: 0.25rem solid transparent;
+  border-radius: 999px;
+  background: var(--main, var(--noeud)) content-box;
+}
+
+/* Firefox ne connaît pas ces réglages : il n'a pas de flèches, on lui donne juste la couleur. */
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-color: var(--main, var(--noeud)) transparent;
+  }
+}
+
+/* Lu par les lecteurs d'écran, invisible à l'œil. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
