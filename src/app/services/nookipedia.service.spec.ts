@@ -2,6 +2,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 
+import { environment } from '../../environments/environment';
 import { Exhibit } from '../models/museum';
 import { NookipediaError, NookipediaService } from './nookipedia.service';
 
@@ -122,5 +123,29 @@ describe('NookipediaService', () => {
 
     expect((error as NookipediaError).message).toContain('clé d’API');
     http.match(() => true);
+  });
+});
+
+describe('NookipediaService avec une clé', () => {
+  const { apiKey } = environment;
+
+  // Le service prépare ses requêtes dès sa création : la clé doit être là avant.
+  beforeEach(() => (environment.apiKey = 'fausse-cle'));
+  afterEach(() => (environment.apiKey = apiKey));
+
+  it('envoie la clé, et la met en cause quand la requête est bloquée', () => {
+    TestBed.configureTestingModule({
+      providers: [provideHttpClient(), provideHttpClientTesting()],
+    });
+    let message = '';
+    TestBed.inject(NookipediaService).exhibits$.subscribe({
+      error: (error: NookipediaError) => (message = error.message),
+    });
+
+    const [first] = TestBed.inject(HttpTestingController).match(() => true);
+    expect(first.request.headers.get('X-API-KEY')).toBe('fausse-cle');
+
+    first.error(new ProgressEvent('error'));
+    expect(message).toContain('clé d’API');
   });
 });

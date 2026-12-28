@@ -199,8 +199,15 @@ app-exhibit-filters {
     padding-inline: 0.8rem;
   }
 
+  /* Sans les icônes (chargement ou panne), les noms prennent plus de place : on les fait défiler. */
   nav {
     padding: 0 1.2rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .tab {
+    flex-shrink: 0;
   }
 
   .tab {

@@ -3,7 +3,7 @@
 
 export type Wing = 'fish' | 'bug' | 'sea' | 'fossil' | 'art';
 
-// Les listes sont dans l'ordre croissant : l'index servira au tri et à remplir les filtres.
+// Les listes sont dans l'ordre croissant : l'index sert au tri et aux étoiles de rareté.
 export const RARITIES = ['Very common', 'Common', 'Uncommon', 'Rare', 'Very rare'] as const;
 export type Rarity = (typeof RARITIES)[number];
 
@@ -25,7 +25,7 @@ export type Hemisphere = 'north' | 'south';
 interface ExhibitBase {
   /**
    * Unique dans tout le musée et stable d'une visite à l'autre, par exemple "fish:Anchovy".
-   * C'est lui qu'on gardera dans le localStorage pour les pièces déjà trouvées.
+   * C'est lui qu'on garde dans le localStorage pour les pièces déjà trouvées.
    */
   id: string;
   /** Nom français du jeu. */

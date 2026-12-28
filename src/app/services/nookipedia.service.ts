@@ -85,6 +85,10 @@ function messageFor(error: unknown): string {
   }
   // Statut 0 : aucune réponse reçue (coupure réseau, serveur injoignable, CORS).
   if (error.status === 0) {
+    // Avec une clé, c'est souvent le navigateur qui bloque : l'API n'a pas accepté l'en-tête X-API-KEY.
+    if (environment.apiKey) {
+      return 'Nookipedia n’a pas répondu. La clé d’API est peut-être invalide, ou la connexion coupée.';
+    }
     return 'Impossible de joindre Nookipedia. Vérifiez votre connexion internet.';
   }
   if (error.status === 401 || error.status === 403) {
