@@ -40,6 +40,7 @@ Une clé placée dans une application Angular reste lisible dans le navigateur. 
 
 - Recherche par nom, dans une aile ou dans tout le musée
 - Filtres par lieu, taille d'ombre, mois et hémisphère ; tri par nom, prix, rareté ou numéro
+- Liste rangée par saison : les pièces du mois en cours d'abord, puis celles qui reviennent
 - Résultats en liste ou en slider (flèches à l'écran, clavier ou glissement)
 - Fenêtre de détail : grande image, informations, petit texte et pièces voisines
 - Comparaison entre la vraie œuvre et la copie de Rounard

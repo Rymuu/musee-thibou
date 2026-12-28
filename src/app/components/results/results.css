@@ -12,3 +12,55 @@ ul {
     gap: 0.5rem;
   }
 }
+
+details + details {
+  margin-top: 1.6rem;
+}
+
+summary {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 0.8rem;
+  color: var(--main);
+  cursor: pointer;
+  list-style: none;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+h2 {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 900;
+}
+
+summary span {
+  padding: 0.1rem 0.7rem;
+  border-radius: 999px;
+  background: var(--soft);
+  font-weight: 900;
+}
+
+/* La même petite flèche que sur les fiches repliées. */
+summary::after {
+  content: '';
+  width: 0.9rem;
+  height: 0.55rem;
+  margin-left: auto;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transition: rotate 150ms;
+}
+
+details[open] > summary::after {
+  rotate: 180deg;
+}
+
+@media (max-width: 40rem) {
+  h2 {
+    font-size: 1.1rem;
+  }
+}

@@ -37,7 +37,7 @@ describe('Navigation', () => {
 
     expect(text(harness, 'h1')).toBe('Insectes');
     expect(harness.routeNativeElement?.querySelectorAll('app-exhibit-card').length).toBe(1);
-    expect(text(harness, 'h2')).toBe('Pièce nh_bug');
+    expect(text(harness, 'app-exhibit-card h2')).toBe('Pièce nh_bug');
 
     // On coche la pièce : l'avancement suit.
     harness.routeNativeElement?.querySelector<HTMLElement>('app-exhibit-card .own')?.click();
