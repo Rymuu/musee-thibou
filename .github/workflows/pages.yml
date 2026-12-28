@@ -28,7 +28,8 @@ jobs:
         with:
           node-version: 26
           cache: npm
-      - run: npm ci
+      # Pas `npm ci` : créé sous Windows, package-lock.json oublie des paquets facultatifs de Linux.
+      - run: npm install --no-audit --no-fund
       - run: npm test -- --watch=false
       # Le site n'est pas à la racine : il est dans /musee-thibou/.
       - run: npm run build -- --base-href /musee-thibou/
