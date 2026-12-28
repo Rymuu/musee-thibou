@@ -1,0 +1,58 @@
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1.6rem;
+}
+
+button {
+  display: grid;
+  place-items: center;
+  width: 2.8rem;
+  height: 2.8rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--soft);
+  color: var(--encre);
+  font-weight: 900;
+}
+
+button:hover:not(:disabled) {
+  filter: brightness(0.95);
+}
+
+button[aria-current] {
+  background: var(--main);
+  color: #fff;
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.previous::before,
+.next::before {
+  content: '';
+  width: 0.6rem;
+  height: 0.9rem;
+  background: var(--main);
+  clip-path: polygon(100% 0, 100% 100%, 0 50%);
+}
+
+.next::before {
+  rotate: 180deg;
+}
+
+/* Téléphone : tout tient sur une ligne. */
+@media (max-width: 30rem) {
+  nav {
+    gap: 0.3rem;
+  }
+
+  button {
+    width: 2.6rem;
+    height: 2.6rem;
+  }
+}

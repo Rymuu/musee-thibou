@@ -40,7 +40,8 @@ Une clé placée dans une application Angular reste lisible dans le navigateur. 
 
 - Recherche par nom, dans une aile ou dans tout le musée
 - Filtres par lieu, taille d'ombre, mois et hémisphère ; tri par nom, prix, rareté ou numéro
-- Liste rangée par saison : les pièces du mois en cours d'abord, puis celles qui reviennent
+- Liste rangée par saison (avec le tri par nom) : les pièces du mois en cours d'abord, puis celles qui reviennent
+- Liste découpée en pages de 24 pièces
 - Résultats en liste ou en slider (flèches à l'écran, clavier ou glissement)
 - Fenêtre de détail : grande image, informations, petit texte et pièces voisines
 - Comparaison entre la vraie œuvre et la copie de Rounard
@@ -52,17 +53,18 @@ Une clé placée dans une application Angular reste lisible dans le navigateur. 
 
 Le sujet décrit un moteur de recherche de photos sur Flickr. Voici ce que chaque élément devient ici.
 
-| Sujet (Flickr)             | Musée de Thibou                                                             |
-| -------------------------- | --------------------------------------------------------------------------- |
-| Galerie                    | Aile du musée                                                               |
-| Taille de l'image          | Taille de l'ombre                                                           |
-| Dates d'upload min / max   | Mois de présence, de… jusqu'à…, selon l'hémisphère                          |
-| Tags                       | Lieu de capture                                                             |
-| Tri par date ou pertinence | Tri par nom, prix, rareté ou numéro                                         |
-| Autres photos de l'auteur  | Pièces du même lieu, de la même ombre, du même squelette ou du même artiste |
-| Commentaires               | « Quand on l'attrape » ou « Le mot de Thibou »                              |
-| Position géographique      | Lieu de capture                                                             |
-| Filtre NSFW                | **Aucun équivalent** : le jeu est tout public, il n'y a rien à filtrer      |
+| Sujet (Flickr)                      | Musée de Thibou                                                               |
+| ----------------------------------- | ----------------------------------------------------------------------------- |
+| Titre, auteur, date sur la vignette | Nom, prix, lieu et mois de présence ; pour l'art, titre réel, artiste et date |
+| Galerie                             | Aile du musée, choisie avec les onglets                                       |
+| Taille de l'image                   | Taille de l'ombre                                                             |
+| Dates d'upload min / max            | Mois de présence, de… jusqu'à…, selon l'hémisphère                            |
+| Tags                                | Lieu de capture                                                               |
+| Tri par date ou pertinence          | Tri par nom, prix, rareté ou numéro                                           |
+| Autres photos de l'auteur           | Pièces du même lieu, de la même ombre, du même squelette ou du même artiste   |
+| Commentaires                        | « Quand on l'attrape » ou « Le mot de Thibou »                                |
+| Position géographique               | Lieu de capture                                                               |
+| Filtre NSFW                         | **Aucun équivalent** : le jeu est tout public, il n'y a rien à filtrer        |
 
 ## Organisation du code
 

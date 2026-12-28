@@ -110,6 +110,9 @@ export class WingPage {
     this.store.findByWing(this.query()).filter((wing) => wing.id !== this.wing().id),
   );
 
+  /** Un tri par prix, rareté ou numéro vaut pour toute l'aile : les saisons le couperaient en morceaux. */
+  protected readonly bySeason = computed(() => this.values().sort === 'name');
+
   /** Le tri ne cache rien : il ne compte pas comme un filtre. */
   protected readonly isFiltered = computed(() => {
     const { query, location, shadowSize, monthFrom, monthTo } = this.values();

@@ -1,3 +1,9 @@
+:host {
+  display: block;
+  outline: none;
+  scroll-margin-top: 1rem;
+}
+
 ul {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));

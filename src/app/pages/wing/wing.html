@@ -81,7 +81,12 @@
       </div>
 
       @if (visiblePieces().length) {
-        <app-results [exhibits]="visiblePieces()" [view]="view()" (opened)="selected.set($event)" />
+        <app-results
+          [exhibits]="visiblePieces()"
+          [view]="view()"
+          [bySeason]="bySeason()"
+          (opened)="selected.set($event)"
+        />
       } @else {
         <p class="note">{{ emptyMessage() }}</p>
       }
