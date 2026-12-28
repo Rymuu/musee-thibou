@@ -1,0 +1,43 @@
+# À chaque envoi sur master : tests, construction du site, puis mise en ligne sur GitHub Pages.
+name: Mise en ligne
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Une seule mise en ligne à la fois.
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+      - run: npm test -- --watch=false
+      # Le site n'est pas à la racine : il est dans /musee-thibou/.
+      - run: npm run build -- --base-href /musee-thibou/
+      # GitHub Pages ne connaît pas nos routes : pour /musee/poissons, il sert 404.html,
+      # une copie de l'application, et le routeur Angular affiche la bonne page.
+      - run: cp dist/musee-thibou/browser/index.html dist/musee-thibou/browser/404.html
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist/musee-thibou/browser
+      - id: deployment
+        uses: actions/deploy-pages@v5

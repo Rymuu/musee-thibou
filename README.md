@@ -2,6 +2,8 @@
 
 Une application Angular 22 pour explorer les 316 pièces du musée d'_Animal Crossing: New Horizons_ : poissons, insectes, créatures marines, fossiles et œuvres d'art. On cherche, on filtre, et on coche ce qu'on a déjà trouvé.
 
+**Voir le site : https://rymuu.github.io/musee-thibou/**
+
 Projet scolaire (exercice 5, moteur de recherche), sans but commercial.
 
 ## Lancer le projet
@@ -20,6 +22,8 @@ Puis ouvrir http://localhost:4200.
 | `npm start`     | Lance le site en développement |
 | `npm run build` | Construit le site dans `dist/` |
 | `npm test`      | Lance les tests                |
+
+À chaque envoi sur `master`, `.github/workflows/pages.yml` lance les tests puis met le site en ligne.
 
 ## Configuration et clé d'API
 

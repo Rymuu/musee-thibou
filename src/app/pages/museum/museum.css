@@ -13,7 +13,7 @@ main::before {
   position: fixed;
   inset: -2rem;
   z-index: -1;
-  background: url('/images/musee-hall.webp') center / cover;
+  background: url('../../../../public/images/musee-hall.webp') center / cover;
   filter: blur(9px) brightness(0.75) sepia(0.25);
 }
 

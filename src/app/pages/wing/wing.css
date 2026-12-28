@@ -14,7 +14,7 @@ main {
 }
 
 .fish {
-  --decor: url('/images/cadres-poissons.webp');
+  --decor: url('../../../images/cadres-poissons.webp');
   --main: #2b7a9e;
   --soft: #d9eef3;
   --paper: #fffdf6;
@@ -22,7 +22,7 @@ main {
 }
 
 .bug {
-  --decor: url('/images/cadres-insectes.webp');
+  --decor: url('../../../images/cadres-insectes.webp');
   --main: #6f8a2c;
   --soft: #eef3cd;
   --paper: #fffdf2;
@@ -30,7 +30,7 @@ main {
 }
 
 .sea {
-  --decor: url('/images/cadres-creatures.webp');
+  --decor: url('../../../images/cadres-creatures.webp');
   --main: #0f8790;
   --soft: #d2f1ee;
   --paper: #fbfffb;
@@ -38,7 +38,7 @@ main {
 }
 
 .fossil {
-  --decor: url('/images/decor-fossiles.webp');
+  --decor: url('../../../images/decor-fossiles.webp');
   --main: #8a5a2e;
   --soft: #f0e2c4;
   --paper: #fff9ea;
@@ -46,7 +46,7 @@ main {
 }
 
 .art {
-  --decor: url('/images/decor-art.webp');
+  --decor: url('../../../images/decor-art.webp');
   --main: #8c2a26;
   --soft: #f4e1cf;
   --paper: #fff8ec;
