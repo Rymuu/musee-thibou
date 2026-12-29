@@ -20,6 +20,14 @@
     <header>
       <h1>{{ wing().label }}</h1>
       <p>{{ wing().motto }}</p>
+      @if (!store.loading() && !store.errorMessage()) {
+        <div class="progress">
+          <span
+            ><strong>{{ wing().owned }}</strong> / {{ wing().count }} trouvés</span
+          >
+          <progress [value]="wing().owned" [max]="wing().count" aria-label="Avancement"></progress>
+        </div>
+      }
     </header>
 
     @if (store.loading()) {
@@ -31,13 +39,7 @@
       </div>
     } @else {
       <div class="toolbar">
-        <div class="progress">
-          <span
-            ><strong>{{ wing().owned }}</strong> / {{ wing().count }} trouvés</span
-          >
-          <progress [value]="wing().owned" [max]="wing().count" aria-label="Avancement"></progress>
-        </div>
-
+        <app-search-bar [control]="form.controls.query" [placeholder]="placeholder()" />
         <div class="switch" role="group" aria-label="Pièces à afficher">
           @for (option of showOptions; track option.value) {
             <button
@@ -50,33 +52,32 @@
           }
         </div>
 
-        <app-search-bar [control]="form.controls.query" [placeholder]="placeholder()" />
         <app-exhibit-filters [form]="form" [wing]="wing().id" [pieces]="pieces()" />
-      </div>
 
-      <div #found class="found">
-        <p role="status">{{ visiblePieces().length }} sur {{ wing().count }}</p>
-        @if (isFiltered()) {
-          <button type="button" class="clear" (click)="clear()">Tout effacer</button>
-        }
-        @if (elsewhere().length) {
-          <p>
-            Aussi trouvé dans :
-            @for (other of elsewhere(); track other.slug) {
-              <a [routerLink]="['/musee', other.slug]">{{ other.label }} ({{ other.found }})</a>
-            }
-          </p>
-        }
-        <div class="switch view" role="group" aria-label="Affichage">
-          @for (option of viewOptions; track option.value) {
-            <button
-              type="button"
-              [attr.aria-pressed]="view() === option.value"
-              (click)="chooseView(option.value, found)"
-            >
-              {{ option.label }}
-            </button>
+        <div class="found">
+          <p role="status">{{ visiblePieces().length }} sur {{ wing().count }}</p>
+          @if (isFiltered()) {
+            <button type="button" class="clear" (click)="clear()">Tout effacer</button>
           }
+          @if (elsewhere().length) {
+            <p>
+              Aussi trouvé dans :
+              @for (other of elsewhere(); track other.slug) {
+                <a [routerLink]="['/musee', other.slug]">{{ other.label }} ({{ other.found }})</a>
+              }
+            </p>
+          }
+          <div class="switch view" role="group" aria-label="Affichage">
+            @for (option of viewOptions; track option.value) {
+              <button
+                type="button"
+                [attr.aria-pressed]="view() === option.value"
+                (click)="chooseView(option.value)"
+              >
+                {{ option.label }}
+              </button>
+            }
+          </div>
         </div>
       </div>
 

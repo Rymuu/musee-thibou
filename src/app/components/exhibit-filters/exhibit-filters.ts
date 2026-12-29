@@ -5,7 +5,6 @@ import { Filters, isKindOf, SORTS } from '../../models/filters';
 import { locationLabel, MONTH_NAMES, shadowLabel } from '../../models/french';
 import { Exhibit, SHADOW_SIZES, Wing } from '../../models/museum';
 import { CollectionService } from '../../services/collection.service';
-import { mediaQuery } from '../../services/media-query';
 import { ChoiceList } from '../choice-list/choice-list';
 
 /** Un formulaire réactif qui a exactement les champs de `Filters`. */
@@ -63,9 +62,6 @@ export class ExhibitFilters {
   });
   /** Les fossiles et les œuvres ne dépendent pas des saisons. */
   protected readonly isSeasonal = computed(() => ['fish', 'bug', 'sea'].includes(this.wing()));
-
-  /** Sur petit écran, les filtres se replient pour laisser voir les pièces. */
-  protected readonly roomy = mediaQuery('(min-width: 60rem)');
 }
 
 /** Sans doublons, et sans "River (clifftop)" si "River" est déjà là. */

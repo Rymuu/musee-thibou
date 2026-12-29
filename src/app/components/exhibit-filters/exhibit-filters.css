@@ -1,5 +1,8 @@
 summary {
   width: fit-content;
+  padding: 0.45rem 1.1rem;
+  border-radius: 999px;
+  background: var(--soft);
   color: var(--main);
   font-weight: 900;
   cursor: pointer;

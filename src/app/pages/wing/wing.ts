@@ -132,6 +132,7 @@ export class WingPage {
     return 'Ouh ouh ! Il ne vous manque rien ici !';
   });
 
+  private readonly results = viewChild(Results, { read: ElementRef<HTMLElement> });
   private readonly panel = viewChild.required<ElementRef<HTMLElement>>('panel');
 
   constructor() {
@@ -147,15 +148,17 @@ export class WingPage {
     });
   }
 
-  protected chooseView(view: View, results: HTMLElement): void {
+  protected chooseView(view: View): void {
     if (this.smallScreen()) {
       this.smallView.set(view);
     } else {
       this.collection.setView(view);
     }
     if (view === 'slider') {
-      // Une fois le slider affiché, on le cadre en entier dans le panneau.
-      setTimeout(() => results.scrollIntoView({ behavior: 'smooth' }));
+      // Une fois le slider affiché, on défile juste assez pour le voir en entier.
+      setTimeout(() =>
+        this.results()?.nativeElement.scrollIntoView({ behavior: 'smooth', block: 'nearest' }),
+      );
     }
   }
 

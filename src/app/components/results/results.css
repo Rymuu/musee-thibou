@@ -1,7 +1,8 @@
 :host {
   display: block;
   outline: none;
-  scroll-margin-top: 1rem;
+  /* En bas, la hauteur du fondu du panneau (voir wing.css). */
+  scroll-margin: 1rem 0 2.4rem;
 }
 
 ul {
